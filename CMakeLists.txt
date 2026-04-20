@@ -103,3 +103,34 @@ if(GNATMAKE_EXECUTABLE)
 else()
   message(STATUS "gnatmake not found — skipping Ada target")
 endif()
+
+# ── COBOL target (GnuCOBOL) ───────────────────────────────────────────────────
+find_program(COBC_EXECUTABLE cobc)
+if(COBC_EXECUTABLE)
+  set(COBOL_OUT ${CMAKE_CURRENT_BINARY_DIR}/showwindow_cobol)
+  set(COBOL_OBJ ${CMAKE_CURRENT_BINARY_DIR}/sdl3app_cobol.o)
+
+  add_custom_command(
+    OUTPUT ${COBOL_OUT}
+    COMMAND ${CMAKE_C_COMPILER}
+            -std=c23
+            -c ${CMAKE_CURRENT_SOURCE_DIR}/sdl3app_cobol.c
+            ${_sdl3_iflags}
+            -o ${COBOL_OBJ}
+    COMMAND ${COBC_EXECUTABLE}
+            -x
+            -free
+            ${CMAKE_CURRENT_SOURCE_DIR}/showwindow.cob
+            ${COBOL_OBJ}
+            ${_sdl3_lflags}
+            -o ${COBOL_OUT}
+    DEPENDS
+      ${CMAKE_CURRENT_SOURCE_DIR}/showwindow.cob
+      ${CMAKE_CURRENT_SOURCE_DIR}/sdl3app_cobol.c
+    COMMENT "Building COBOL SDL3 demo"
+    VERBATIM
+  )
+  add_custom_target(showwindow_cobol ALL DEPENDS ${COBOL_OUT})
+else()
+  message(STATUS "cobc not found — skipping COBOL target")
+endif()
