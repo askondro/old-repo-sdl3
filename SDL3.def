@@ -1,0 +1,38 @@
+(* SDL3.def - minimal SDL3 bindings for GNU Modula-2 *)
+DEFINITION MODULE FOR "C" SDL3;
+
+FROM SYSTEM IMPORT ADDRESS;
+
+CONST
+  SDL_INIT_VIDEO          = 00000020H;
+  SDL_WINDOW_RESIZABLE    = 00000020H;
+  SDL_EVENT_QUIT          = 100H;
+  SDL_EVENT_KEY_DOWN      = 300H;
+
+TYPE
+  Window   = ADDRESS;
+  Renderer = ADDRESS;
+
+  (* SDL_Event is a large union; we only need the type field *)
+  Event = RECORD
+    type : CARDINAL;
+    padding : ARRAY [0..127] OF CHAR;   (* enough to cover the union *)
+  END;
+
+PROCEDURE SDL_Init (flags : CARDINAL) : BOOLEAN;
+PROCEDURE SDL_CreateWindow (title : ADDRESS;
+                            w, h  : INTEGER;
+                            flags : CARDINAL) : Window;
+PROCEDURE SDL_CreateRenderer (win : Window;
+                              name : ADDRESS) : Renderer;
+PROCEDURE SDL_SetRenderDrawColor (ren          : Renderer;
+                                  r, g, b, a   : SHORTCARD) : BOOLEAN;
+PROCEDURE SDL_RenderClear (ren : Renderer) : BOOLEAN;
+PROCEDURE SDL_RenderPresent (ren : Renderer) : BOOLEAN;
+PROCEDURE SDL_PollEvent (event : ADDRESS) : BOOLEAN;
+PROCEDURE SDL_DestroyRenderer (ren : Renderer);
+PROCEDURE SDL_DestroyWindow (win : Window);
+PROCEDURE SDL_Quit;
+PROCEDURE SDL_Delay (ms : CARDINAL);
+
+END SDL3.

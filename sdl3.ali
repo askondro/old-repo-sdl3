@@ -1,0 +1,90 @@
+V "GNAT Lib v15"
+P ZX
+
+RN
+RV NO_STANDARD_STORAGE_POOLS
+
+U sdl3%s		sdl3.ads		8b06d89e NE OO PK IU
+W interfaces%s		interfac.ads		interfac.ali
+W interfaces.c%s	i-c.adb			i-c.ali
+W system%s		system.ads		system.ali
+
+D ada.ads		20260123000000 76789da1 ada%s
+D a-unccon.ads		20260123000000 0e9b276f ada.unchecked_conversion%s
+D interfac.ads		20260123000000 9111f9c1 interfaces%s
+D i-c.ads		20260123000000 e94c966a interfaces.c%s
+D sdl3.ads		20260208220925 766225fb sdl3%s
+D system.ads		20260123000000 14286b0f system%s
+D s-exctab.ads		20260123000000 91bef6ef system.exception_table%s
+D s-parame.ads		20260123000000 3597fc11 system.parameters%s
+D s-stalib.ads		20260123000000 1c9580f6 system.standard_library%s
+G a e
+G c Z s s [init sdl3 23 13 none]
+G c Z s s [create_window sdl3 26 13 none]
+G c Z s s [create_renderer sdl3 31 13 none]
+G c Z s s [set_render_draw_color sdl3 35 13 none]
+G c Z s s [render_clear sdl3 39 13 none]
+G c Z s s [render_present sdl3 42 13 none]
+G c Z s s [poll_event sdl3 45 13 none]
+G c Z s s [destroy_renderer sdl3 48 14 none]
+G c Z s s [destroy_window sdl3 51 14 none]
+G c Z s s [quit sdl3 54 14 none]
+G c Z s s [wait sdl3 57 14 none]
+G c Z s s [eventIP sdl3 17 9 none]
+X 3 interfac.ads
+47K9*Interfaces 247e15 5|2r6 2r24
+X 4 i-c.ads
+33K20*C 601e17 5|2w17 2r35
+62I9*int<integer> 5|27r36
+71M9*unsigned 5|6r34 7r36 8r34 9r34 18r20 23r27 28r36 57r25
+76M9*unsigned_char 5|36r49
+96B9*C_bool<boolean> 5|23r44 36r71 39r50 42r52 45r50
+109E9*char<character>
+124A9*char_array(109E9)<92M9> 5|26r36
+X 5 sdl3.ads
+4K9*SDL3 60l5 60e9
+6m4*SDL_INIT_VIDEO{4|71M9}
+7m4*SDL_WINDOW_RESIZABLE{4|71M9}
+8m4*SDL_EVENT_QUIT{4|71M9}
+9m4*SDL_EVENT_KEY_DOWN{4|71M9}
+11M9*Window<6|67M9> 14r29 14r41 28r53 31r37 51r36
+12M9*Renderer<6|67M9> 15r29 15r41 32r60 35r49 39r33 42r35 48r38
+14m4*Null_Window{11M9}
+15m4*Null_Renderer{12M9}
+17R9*Event 20e14 21r26 45r36
+18m7*Event_Type{4|71M9}
+19a7*Padding{string}
+23V13*Init{4|96E9} 23>19 24b<c,SDL_Init>22
+23m19 Flags{4|71M9}
+26V13*Create_Window{11M9} 26>28 27>28 27>31 28>28 29b<c,SDL_CreateWindow>22
+26a28 Title{4|124A9}
+27i28 W{4|62I9}
+27i31 H{4|62I9}
+28m28 Flags{4|71M9}
+31V13*Create_Renderer{12M9} 31>30 32>30 33b<c,SDL_CreateRenderer>22
+31m30 Win{11M9}
+32m30 Name{6|67M9}
+35V13*Set_Render_Draw_Color{4|96E9} 35>36 36>36 36>39 36>42 36>45 37b<c,SDL_SetRenderDrawColor>22
+35m36 Ren{12M9}
+36m36 R{4|76M9}
+36m39 G{4|76M9}
+36m42 B{4|76M9}
+36m45 A{4|76M9}
+39V13*Render_Clear{4|96E9} 39>27 40b<c,SDL_RenderClear>22
+39m27 Ren{12M9}
+42V13*Render_Present{4|96E9} 42>29 43b<c,SDL_RenderPresent>22
+42m29 Ren{12M9}
+45V13*Poll_Event{4|96E9} 45^25 46b<c,SDL_PollEvent>22
+45p25 E(17R9)
+48U14*Destroy_Renderer 48>32 49b<c,SDL_DestroyRenderer>22
+48m32 Ren{12M9}
+51U14*Destroy_Window 51>30 52b<c,SDL_DestroyWindow>22
+51m30 Win{11M9}
+54U14*Quit 55b<c,SDL_Quit>22
+57U14*Wait 57>20 58b<c,SDL_Delay>22
+57m20 Ms{4|71M9}
+X 6 system.ads
+37K9*System 5|1w6 11r25 12r25 14r49 15r51 32r37 6|155e11
+67M9*Address 5|11r32 12r32 32r44
+69m4*Null_Address{67M9} 5|14r56 15r58
+

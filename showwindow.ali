@@ -1,0 +1,89 @@
+V "GNAT Lib v15"
+M P W=b
+P SS ZX
+
+RN
+RV NO_DIRECT_BOOLEAN_OPERATORS
+RV NO_SECONDARY_STACK
+RV NO_STANDARD_STORAGE_POOLS
+RV NO_DYNAMIC_SIZED_OBJECTS
+
+U showwindow%b		showwindow.adb		82bbae02 NE OO SU
+W interfaces%s		interfac.ads		interfac.ali
+W interfaces.c%s	i-c.adb			i-c.ali
+W sdl3%s		sdl3.ads		sdl3.ali
+W system%s		system.ads		system.ali
+Z system.secondary_stack%s  s-secsta.adb	s-secsta.ali
+
+D ada.ads		20260123000000 76789da1 ada%s
+D a-unccon.ads		20260123000000 0e9b276f ada.unchecked_conversion%s
+D interfac.ads		20260123000000 9111f9c1 interfaces%s
+D i-c.ads		20260123000000 e94c966a interfaces.c%s
+D sdl3.ads		20260208220925 766225fb sdl3%s
+D showwindow.adb	20260208221446 09bd769c showwindow%b
+D system.ads		20260123000000 14286b0f system%s
+D s-exctab.ads		20260123000000 91bef6ef system.exception_table%s
+D s-parame.ads		20260123000000 3597fc11 system.parameters%s
+D s-secsta.ads		20260123000000 578279f5 system.secondary_stack%s
+D s-stalib.ads		20260123000000 1c9580f6 system.standard_library%s
+D s-stoele.ads		20260123000000 ccded4e8 system.storage_elements%s
+G a e
+G c Z b b [showwindow standard 5 11 none]
+G r c none [showwindow standard 5 11 none] [init sdl3 23 13 none]
+G r c none [showwindow standard 5 11 none] [create_window sdl3 26 13 none]
+G r c none [showwindow standard 5 11 none] [create_renderer sdl3 31 13 none]
+G r c none [showwindow standard 5 11 none] [poll_event sdl3 45 13 none]
+G r c none [showwindow standard 5 11 none] [set_render_draw_color sdl3 35 13 none]
+G r c none [showwindow standard 5 11 none] [render_clear sdl3 39 13 none]
+G r c none [showwindow standard 5 11 none] [render_present sdl3 42 13 none]
+G r c none [showwindow standard 5 11 none] [wait sdl3 57 14 none]
+G r c none [showwindow standard 5 11 none] [destroy_renderer sdl3 48 14 none]
+G r c none [showwindow standard 5 11 none] [destroy_window sdl3 51 14 none]
+G r c none [showwindow standard 5 11 none] [quit sdl3 54 14 none]
+X 3 interfac.ads
+47K9*Interfaces 247e15 6|3r6 3r24
+X 4 i-c.ads
+33K20*C 601e17 6|3w17 3r35
+71M9*unsigned
+96B9*C_bool<boolean> 6|10r14 13r41 28r44
+109E9*char<character>
+124A9*char_array(109E9)<92M9> 6|11r22
+145V13*To_C{124A9} 6|11s36
+X 5 sdl3.ads
+4K9*SDL3 60e9 6|1w6 1r16 6r14 7r14 8r22 13r7 13r18 17r11 17r48 18r13 22r11
+. 23r13 28r13 29r29 30r29 35r17 36r17 37r17 38r7 41r4 42r4 43r4
+6m4*SDL_INIT_VIDEO{4|71M9} 6|13r23
+7m4*SDL_WINDOW_RESIZABLE{4|71M9} 6|17r53
+8m4*SDL_EVENT_QUIT{4|71M9} 6|29r34
+9m4*SDL_EVENT_KEY_DOWN{4|71M9} 6|30r34
+11M9*Window<7|67M9> 6|6r19
+12M9*Renderer<7|67M9> 6|7r19
+14m4*Null_Window{11M9} 6|18r18
+15m4*Null_Renderer{12M9} 6|23r18
+17R9*Event 20e14 6|8r27
+18m7*Event_Type{4|71M9} 6|29r16 30r16
+23V13*Init{4|96E9} 6|13s12
+26V13*Create_Window{11M9} 6|17s16
+31V13*Create_Renderer{12M9} 6|22s16
+35V13*Set_Render_Draw_Color{4|96E9} 6|35s22
+39V13*Render_Clear{4|96E9} 6|36s22
+42V13*Render_Present{4|96E9} 6|37s22
+45V13*Poll_Event{4|96E9} 6|28s18
+48U14*Destroy_Renderer 6|41s9
+51U14*Destroy_Window 6|42s9
+54U14*Quit 6|43s9
+57U14*Wait 6|38s12
+X 6 showwindow.adb
+5U11*ShowWindow 5b11 44l5 44t15
+6m4 Win{5|11M9} 17m4 18r7 22r33 42r25
+7m4 Ren{5|12M9} 22m4 23r7 35r45 36r36 37r38 41r27
+8r4 Ev{5|17R9} 28m30 28r30 29r13 30r13
+9b4 Running{boolean} 27r10 31m13
+10b4 Ignore{4|96E9} 35m7 36m7 37m7
+11a4 Title{4|124A9} 17r31
+X 7 system.ads
+37K9*System 6|2w6 22r38 7|155e11
+67M9*Address
+69m4*Null_Address{67M9} 6|22r45
+81V14*"="{boolean} 6|18r11 23r11
+
