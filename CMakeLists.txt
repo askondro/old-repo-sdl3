@@ -74,7 +74,8 @@ if(GNATMAKE_EXECUTABLE)
   add_custom_command(
     OUTPUT ${ADA_OUT}
     COMMAND ${GNATMAKE_EXECUTABLE}
-            -I${CMAKE_CURRENT_SOURCE_DIR}
+            -aI${CMAKE_CURRENT_SOURCE_DIR}
+            -aO${CMAKE_CURRENT_BINARY_DIR}
             -D ${CMAKE_CURRENT_BINARY_DIR}
             ${CMAKE_CURRENT_SOURCE_DIR}/showwindow.adb
             -o ${ADA_OUT}
