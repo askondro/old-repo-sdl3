@@ -1,8 +1,10 @@
 cmake_minimum_required(VERSION 3.20)
-project(sdl3_demos C Fortran)
+project(sdl3_demos C CXX Fortran)
 
 set(CMAKE_C_STANDARD 23)
 set(CMAKE_C_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_STANDARD 23)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 # ── Find SDL3 ─────────────────────────────────────────────────────────────────
 find_package(SDL3 QUIET)
@@ -14,6 +16,10 @@ if(NOT SDL3_FOUND)
   target_link_libraries(SDL3::SDL3 INTERFACE ${SDL3_LIBRARIES})
   target_link_directories(SDL3::SDL3 INTERFACE ${SDL3_LIBRARY_DIRS})
 endif()
+
+# ── C++ target ───────────────────────────────────────────────────────────────
+add_executable(showwindow_cpp showwindow.cpp)
+target_link_libraries(showwindow_cpp PRIVATE SDL3::SDL3)
 
 # ── Fortran target ────────────────────────────────────────────────────────────
 add_executable(showwindow_fortran sdl3.f90 showwindow.f90)
