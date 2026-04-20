@@ -105,8 +105,8 @@ else()
 endif()
 
 # ── COBOL target (GnuCOBOL) ───────────────────────────────────────────────────
-find_program(COBC_EXECUTABLE cobc)
-if(COBC_EXECUTABLE)
+find_program(GCOBOL_EXECUTABLE gcobol)
+if(GCOBOL_EXECUTABLE)
   set(COBOL_OUT ${CMAKE_CURRENT_BINARY_DIR}/showwindow_cobol)
   set(COBOL_OBJ ${CMAKE_CURRENT_BINARY_DIR}/sdl3app_cobol.o)
 
@@ -117,9 +117,9 @@ if(COBC_EXECUTABLE)
             -c ${CMAKE_CURRENT_SOURCE_DIR}/sdl3app_cobol.c
             ${_sdl3_iflags}
             -o ${COBOL_OBJ}
-    COMMAND ${COBC_EXECUTABLE}
-            -x
-            -free
+    COMMAND ${GCOBOL_EXECUTABLE}
+            -main
+            -ffree-form
             ${CMAKE_CURRENT_SOURCE_DIR}/showwindow.cob
             ${COBOL_OBJ}
             ${_sdl3_lflags}
@@ -132,5 +132,5 @@ if(COBC_EXECUTABLE)
   )
   add_custom_target(showwindow_cobol ALL DEPENDS ${COBOL_OUT})
 else()
-  message(STATUS "cobc not found — skipping COBOL target")
+  message(STATUS "gcobol not found — skipping COBOL target")
 endif()
