@@ -1,6 +1,9 @@
 cmake_minimum_required(VERSION 3.20)
 project(sdl3_demos C Fortran)
 
+set(CMAKE_C_STANDARD 23)
+set(CMAKE_C_STANDARD_REQUIRED ON)
+
 # ── Find SDL3 ─────────────────────────────────────────────────────────────────
 find_package(SDL3 QUIET)
 if(NOT SDL3_FOUND)
@@ -15,6 +18,7 @@ endif()
 # ── Fortran target ────────────────────────────────────────────────────────────
 add_executable(showwindow_fortran sdl3.f90 showwindow.f90)
 target_link_libraries(showwindow_fortran PRIVATE SDL3::SDL3)
+target_compile_options(showwindow_fortran PRIVATE -std=f2018)
 
 # Extract SDL3 include dirs and link flags for use in custom commands
 get_target_property(_sdl3_incdirs SDL3::SDL3 INTERFACE_INCLUDE_DIRECTORIES)
@@ -45,10 +49,12 @@ if(GM2_EXECUTABLE)
   add_custom_command(
     OUTPUT ${M2_OUT}
     COMMAND ${CMAKE_C_COMPILER}
+            -std=c23
             -c ${CMAKE_CURRENT_SOURCE_DIR}/sdl3app.c
             ${_sdl3_iflags}
             -o ${M2_OBJ}
     COMMAND ${GM2_EXECUTABLE}
+            -fiso
             -I${CMAKE_CURRENT_SOURCE_DIR}
             ${CMAKE_CURRENT_SOURCE_DIR}/ShowWindow.mod
             ${M2_OBJ}
@@ -74,6 +80,7 @@ if(GNATMAKE_EXECUTABLE)
   add_custom_command(
     OUTPUT ${ADA_OUT}
     COMMAND ${GNATMAKE_EXECUTABLE}
+            -gnat2022
             -aI${CMAKE_CURRENT_SOURCE_DIR}
             -aO${CMAKE_CURRENT_BINARY_DIR}
             -D ${CMAKE_CURRENT_BINARY_DIR}
