@@ -134,3 +134,29 @@ if(GCOBOL_EXECUTABLE)
 else()
   message(STATUS "gcobol not found — skipping COBOL target")
 endif()
+
+# ── ALGOL 68 target (a68g) ────────────────────────────────────────────────────
+find_program(A68G_EXECUTABLE a68g)
+if(A68G_EXECUTABLE)
+  set(A68G_HELPER ${CMAKE_CURRENT_BINARY_DIR}/sdl3app_algol68)
+  set(A68G_OUT ${CMAKE_CURRENT_BINARY_DIR}/showwindow_algol68)
+
+  add_custom_command(
+    OUTPUT ${A68G_OUT}
+    COMMAND ${CMAKE_C_COMPILER}
+            -std=c23
+            ${CMAKE_CURRENT_SOURCE_DIR}/sdl3app_algol68.c
+            ${_sdl3_iflags}
+            ${_sdl3_lflags}
+            -o ${A68G_HELPER}
+    COMMAND bash -c "printf '#!/bin/sh\\nexec ${A68G_EXECUTABLE} --script ${CMAKE_CURRENT_SOURCE_DIR}/showwindow.a68 ${A68G_HELPER}\\n' > ${A68G_OUT} && chmod +x ${A68G_OUT}"
+    DEPENDS
+      ${CMAKE_CURRENT_SOURCE_DIR}/showwindow.a68
+      ${CMAKE_CURRENT_SOURCE_DIR}/sdl3app_algol68.c
+    COMMENT "Building ALGOL 68 SDL3 demo"
+    VERBATIM
+  )
+  add_custom_target(showwindow_algol68 ALL DEPENDS ${A68G_OUT})
+else()
+  message(STATUS "a68g not found — skipping ALGOL 68 target")
+endif()

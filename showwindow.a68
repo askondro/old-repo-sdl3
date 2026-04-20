@@ -1,0 +1,3 @@
+BEGIN
+  VOID(system(argv(1)))
+END
